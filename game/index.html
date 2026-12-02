@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Lance: Graze Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="arcade-shell">
+    <canvas id="arena" width="1280" height="720" aria-label="Solar Lance Game Arena"></canvas>
+
+    <header id="hud-top" aria-label="Arcade HUD">
+      <div class="hud-group hud-left">
+        <div class="brand-tag">
+          <span class="brand-dot"></span>
+          <span>SOLAR LANCE</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">000,000</span>
+        </div>
+        <div class="stat-block stat-high">
+          <span class="stat-label">HIGH</span>
+          <span id="hud-high" class="stat-value">000,000</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div class="wave-pill">
+          <span class="stat-label">WAVE</span>
+          <span id="hud-wave" class="wave-num">01</span>
+        </div>
+        <div id="risk-badge" class="risk-badge tier-1">
+          <div class="risk-top">
+            <span class="stat-label">RISK</span>
+            <span id="hud-risk" class="risk-value">x1</span>
+          </div>
+          <div class="meter-track risk-track">
+            <div id="hud-risk-fill" class="meter-fill risk-fill"></div>
+          </div>
+        </div>
+        <div id="lance-badge" class="lance-badge">
+          <div class="lance-top">
+            <span class="stat-label">SOLAR LANCE [E]</span>
+            <span id="hud-lance-pct" class="lance-pct">0%</span>
+          </div>
+          <div class="meter-track lance-track">
+            <div id="hud-lance-fill" class="meter-fill lance-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="lives-block">
+          <span class="stat-label">LIVES</span>
+          <div id="hud-lives" class="lives-pips" aria-label="Remaining lives"></div>
+        </div>
+        <div class="credits-block">
+          <span class="stat-label">CREDITS</span>
+          <span id="hud-credits" class="credits-value">02</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Audio [M]">SFX ON</button>
+      </div>
+    </header>
+
+    <div id="boss-hud" class="boss-hud hidden" aria-live="polite">
+      <div class="boss-meta">
+        <span id="boss-name" class="boss-name">SOLAR WARDEN</span>
+        <span id="boss-phase" class="boss-phase">PHASE I</span>
+      </div>
+      <div class="boss-bar-track">
+        <div id="boss-bar-fill" class="boss-bar-fill"></div>
+      </div>
+    </div>
+
+    <div id="controls-hint" class="controls-hint">
+      <span><b>WASD / ARROWS</b> Move</span>
+      <span><b>MOUSE</b> Aim</span>
+      <span><b>LMB / SPACE</b> Fire</span>
+      <span><b>SHIFT / RMB</b> Phase Dash</span>
+      <span><b>E</b> Solar Lance</span>
+      <span><b>R</b> Restart</span>
+      <span><b>M</b> Audio</span>
+    </div>
+
+    <section id="title-overlay" class="overlay hidden" aria-label="Title Screen">
+      <div class="title-card">
+        <div class="title-kicker">OBSERVATORY DEFENSE PROTOCOL</div>
+        <h1 class="title-heading">SOLAR LANCE</h1>
+        <div class="title-sub">GRAZE PROTOCOL</div>
+        <p class="title-rule">
+          Skim enemy fire inside your <span class="gold">Amber Graze Ring</span> to stack
+          <span class="gold">RISK x16</span> and charge the piercing <span class="cyan">SOLAR LANCE</span>.
+        </p>
+        <div class="title-actions">
+          <button id="btn-launch" class="primary-btn" type="button">LAUNCH MISSION [SPACE / CLICK]</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameover-overlay" class="overlay gameover-layout hidden" aria-label="Game Over">
+      <div class="gameover-card">
+        <div class="gameover-kicker">SIGNAL LOST · HULL BREACHED</div>
+        <h2 class="gameover-heading">GAME OVER</h2>
+        <div class="gameover-score-box">
+          <span class="go-score-label">FINAL SCORE</span>
+          <span id="go-score" class="go-score-value">000,000</span>
+        </div>
+        <div class="gameover-stats">
+          <div class="go-stat">
+            <span class="go-stat-label">HIGH SCORE</span>
+            <span id="go-high" class="go-stat-value">000,000</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-stat-label">WAVE REACHED</span>
+            <span id="go-wave" class="go-stat-value">01</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-stat-label">PEAK RISK</span>
+            <span id="go-risk" class="go-stat-value gold">x1</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-stat-label">TOTAL GRAZES</span>
+            <span id="go-grazes" class="go-stat-value">0</span>
+          </div>
+        </div>
+        <div id="go-cause" class="go-cause">CAUSE: PRISM DART IMPACT</div>
+        <div class="gameover-actions">
+          <button id="btn-restart" class="primary-btn" type="button">INSTANT RESTART [R]</button>
+          <button id="btn-continue" class="secondary-btn" type="button">USE CREDIT [C]</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
